@@ -12,7 +12,7 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class LoginService {
     private final UserRepository userRepository;
-    private final BCryptPasswordEncoder passwordEncoder; // 암호화 도구 주입
+    private final BCryptPasswordEncoder passwordEncoder;
 
     @Transactional
     public void register(User user) {
@@ -22,7 +22,6 @@ public class LoginService {
     }
 
     public boolean login(LoginDto loginDto) {
-        // 1. Repository를 통해 DB에서 유저 정보를 가져온다 (창고 뒤지기)
         return userRepository.findByUserId(loginDto.getUserId())
                 .map(user -> {
                     // 2. 입력받은 비번과 DB의 암호화된 비번을 비교한다 (이것이 서비스 로직!)
